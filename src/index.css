@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+
+  /* Palette Glow Up */
+  --color-pink-50: #FFFAFB;
+  --color-pink-100: #FDEEF4;
+  --color-pink-200: #F7D6E0;
+  --color-pink-300: #F2A7C3;
+  --color-pink-400: #E8A0B4;
+  --color-pink-500: #C2607E;
+  --color-pink-900: #5C2D3E;
+
+  --animate-float: float 3s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-pink-50 text-pink-900 font-sans;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+}
+
+.glass-card {
+  @apply bg-white/40 backdrop-blur-md border border-white/20 rounded-3xl shadow-sm;
+}
