@@ -27,13 +27,20 @@ export const Home: React.FC = () => {
     <div className="space-y-10">
       {/* Header section */}
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div>
-          <h2 className="text-3xl md:text-4xl font-serif font-bold text-pink-900 mb-2">
-            Olá, {user?.name || 'Maravilhosa'} 🌸
-          </h2>
-          <p className="text-pink-900/50 font-light italic text-lg leading-relaxed">
-            "{phrase}"
-          </p>
+        <div className="flex items-center gap-6">
+          {user?.photo && (
+            <div className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-white shadow-lg hidden md:block">
+              <img src={user.photo} alt={user.name} className="w-full h-full object-cover" />
+            </div>
+          )}
+          <div>
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-pink-900 mb-2">
+              Olá, {user?.name || 'Maravilhosa'} 🌸
+            </h2>
+            <p className="text-pink-900/50 font-light italic text-lg leading-relaxed">
+              "{phrase}"
+            </p>
+          </div>
         </div>
         
         <div className="flex gap-4">

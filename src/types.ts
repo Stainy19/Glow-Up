@@ -6,6 +6,8 @@ export interface User {
   streak: number;
   onboarded: boolean;
   goals: string[];
+  photo?: string;
+  transformationPhotos?: string[];
 }
 
 export interface CheckIn {

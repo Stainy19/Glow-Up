@@ -5,6 +5,7 @@ interface AppContextType extends AppState {
   currentPage: Page;
   setPage: (page: Page) => void;
   setUser: (user: User | null) => void;
+  updateUser: (data: Partial<User>) => void;
   updateCheckIn: (date: string, data: Partial<CheckIn>) => void;
   updateMealPreferences: (prefs: MealPreferences) => void;
   setWeeklyMealPlan: (plan: MealPlan[]) => void;
@@ -41,6 +42,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const setUser = (user: User | null) => {
     setState(prev => ({ ...prev, user }));
+  };
+
+  const updateUser = (data: Partial<User>) => {
+    setState(prev => {
+      if (!prev.user) return prev;
+      return { ...prev, user: { ...prev.user, ...data } };
+    });
   };
 
   const updateCheckIn = (date: string, data: Partial<CheckIn>) => {
@@ -104,6 +112,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       currentPage,
       setPage,
       setUser,
+      updateUser,
       updateCheckIn,
       updateMealPreferences,
       setWeeklyMealPlan,
